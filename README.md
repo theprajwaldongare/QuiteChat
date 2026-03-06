@@ -2,7 +2,7 @@
 
 QuiteChat is a multi room chatting app !
 
-[Go To APP](quitechat.onrender.com)
+[Go To APP](https://quitechat.onrender.com/)
 
 1. Create a room 
 2. Send roomno to friends
