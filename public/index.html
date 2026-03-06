@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuietChat - The chatroom for chatting</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="icons/chat.png" type="image/x-icon">
+</head>
+
+<body>
+    <header>
+        <div class="info">
+            <div class="logo"></div>
+            <div class="name">QuietChat</div>
+        </div>
+        <div class="create" id="create">Create Room</div>
+
+    </header>
+
+    <div class="main">
+        <div class="cont">
+            <div class="head">
+                Enter Room Code
+            </div>
+            <div class="inphere">
+                <input type="text" inputmode="numeric" autocomplete="off" maxlength="1" id="inp1" class="codeinp">
+                <input type="text" inputmode="numeric" autocomplete="off" maxlength="1" id="inp2" class="codeinp">
+                <input type="text" inputmode="numeric" autocomplete="off" maxlength="1" id="inp3" class="codeinp">
+                <input type="text" inputmode="numeric" autocomplete="off" maxlength="1" id="inp4" class="codeinp">
+                <input type="text" inputmode="numeric" autocomplete="off" maxlength="1" id="inp5" class="codeinp">
+                <input type="text" inputmode="numeric" autocomplete="off" maxlength="1" id="inp6" class="codeinp">
+
+            </div>
+
+            <div class="display" id="display">
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="front.js"></script>
+
+</body>
+
+</html>

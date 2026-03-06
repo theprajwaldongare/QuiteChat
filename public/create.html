@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuietChat - The chatroom for chatting</title>
+    <link rel="stylesheet" href="name.css">
+    <link rel="shortcut icon" href="icons/chat.png" type="image/x-icon">
+</head>
+
+<body>
+
+    <header>
+        <div class="info">
+            <div class="logo"></div>
+            <div class="name">QuietChat</div>
+        </div>
+    </header>
+
+    <div class="main">
+        <div class="cont">
+            Enter Room Name
+        </div>
+        <input type="text" name="" id="roomname" class="inpname" autocomplete="off">
+        <div class="join" id="create">Create</div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        let roomname = document.getElementById("roomname")
+        let create = document.getElementById("create")
+        let roomno = ""
+        let yourname = localStorage.getItem("yourname")
+        // let socket = io()
+        // function roomsavail() {
+        //     for (let i = 0; i < 6; i++) {
+        //         roomno = roomno + (Math.floor(Math.random() * 10))
+        //         console.log(roomno)
+        //     }
+        //     socket.emit("roomvalidate", roomno)
+        // }
+        // socket.on("valid", ({ validstate, roomname }) => {
+        //     if (validstate == true) {
+        //         console.log("Room exists !")
+        //         // use another random numbers
+        //         roomno = ""
+        //         roomsavail()
+        //     }
+        //     else {
+        //         console.log("Room dne")
+        //     }
+        // })
+
+        // danger as while loop is not waiting for socket to comeback and give response ... so browser crash infinite loop 
+        // let correctrn = false
+        // while (correctrn==false) {
+        //     if (roomno.length<6) {
+        //         roomno=roomno+(Math.floor(Math.random()*10))
+        //     }
+        //     else{
+        //         socket.emit("roomvalidate", roomno)
+        //         socket.on("valid", ({validstate,roomname}) => {
+        //         if (validstate == true) {
+        //             console.log("Room exists !")
+        //             // use another random numbers
+        //             roomno=""
+        //         }
+        //         else {
+        //             console.log("Room dne")
+        //             correctrn=true
+        //         }
+        //     })
+        //     }
+
+        // }
+        // roomno=Number.parseInt(roomno)
+        while (roomno.length<6) {
+            roomno=roomno+(Math.floor(Math.random()*10))
+        }
+        // roomno=Number.parseInt(roomno)
+
+        // socket.io validation for unique roomno to be created... 
+        create.addEventListener("click", () => {
+            if (yourname == null || yourname == undefined || yourname == "") {
+                window.location.href = `/name.html?roomno=${roomno}&roomname=${roomname.value}`
+            }
+            else {
+                window.location.href = `/chat.html?roomno=${roomno}&roomname=${roomname.value}`
+                // window.location.href =`/chat.html?room=${roomno}&name=${yourname}`
+            }
+            console.log(yourname)
+            // window.location.href = `/name.html?room=${roomno}&roomname=${roomname.value}`
+        })
+    </script>
+
+
+</body>
+
+</html>

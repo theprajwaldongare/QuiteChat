@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuietChat - The chatroom for chatting</title>
+    <link rel="stylesheet" href="name.css">
+    <link rel="shortcut icon" href="icons/chat.png" type="image/x-icon">
+</head>
+<body>
+    
+    <header>
+        <div class="info">
+            <div class="logo"></div>
+            <div class="name">QuietChat</div>
+        </div>
+    </header>
+
+    <div class="main">
+        <div class="cont">
+            Enter Your Name
+        </div>
+        <input type="text" name="" id="inpname" class="inpname" autocomplete="off" >
+        <div class="join" id="join" >Join</div>
+    </div>
+
+
+    <script>
+        let params = new URLSearchParams(window.location.search)
+        let roomno = params.get("roomno")
+        let roomname = params.get("roomname")
+        // console.log(roomno)
+        let join = document.getElementById("join")
+        let inpname = document.getElementById("inpname")
+        join.addEventListener("click",()=>{
+            if (inpname.value!="" && inpname.value!=null && inpname.value!=undefined) {
+                localStorage.setItem("yourname",inpname.value)
+                console.log(localStorage.getItem("yourname"))
+                // window.location.href = `/chat.html?room=${roomno}&name=${inpname.value}`
+                window.location.href =`/chat.html?roomno=${roomno}&roomname=${roomname}`
+            }
+        })
+        console.log(decodeURIComponent("hello%20world"))
+    </script>
+</body>
+</html>

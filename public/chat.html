@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuietChat - The chatroom for chatting </title>
+    <link rel="stylesheet" href="chatStyle.css">
+    <link rel="shortcut icon" href="icons/chat.png" type="image/x-icon">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=send" />
+</head>
+
+<body>
+
+    <header>
+        <div class="info">
+            <div class="logo"></div>
+            <div class="name">QuietChat</div>
+        </div>
+        <div class="main">
+            <div class="roomname" id="roomnamehere"></div>
+            <div class="roomnohere" id="roomnohere"></div>
+        </div>
+    </header>
+
+
+    <div class="cont">
+        <div class="chatshere" id="chatshere">
+            
+        </div>
+    </div>
+
+    <footer>
+        <div class="textinsert">
+            <input type="text" name="" id="textins" class="textins" autocomplete="off" placeholder="Type a message...">
+        </div>
+        <button class="send-btn" onclick="sendmessage()">
+            <span class="material-symbols-outlined sendicon">
+                send
+            </span>
+        </button>
+    </footer>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="chatScript.js"></script>
+</body>
+
+</html>
